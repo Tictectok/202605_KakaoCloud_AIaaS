@@ -13,23 +13,23 @@ flowchart TB
   end
 
   subgraph EDGE[엣지 · vm1]
-    ING[ingress-nginx + TLS\n(cert-manager / Let's Encrypt)]
+    ING["ingress-nginx + TLS<br/>(cert-manager / Let's Encrypt)"]
   end
 
   subgraph APP[애플리케이션]
-    FE["Next.js (4K_FE)\npage + route handler(BFF)"]
+    FE["Next.js (4K_FE)<br/>page + route handler(BFF)"]
     BE["FastAPI (4K_BE)"]
     UND[understand 대시보드]
   end
 
   subgraph DATA[데이터]
-    DDB[("Supabase data\nmovies·movie_vectors·api_keys")]
-    ADB[("Supabase ai\nscene_scores·model_versions")]
+    DDB[("Supabase data<br/>movies·movie_vectors·api_keys")]
+    ADB[("Supabase ai<br/>scene_scores·model_versions")]
   end
 
   subgraph ML[ML / MLOps]
-    ARGO[Argo Workflows\nCronWorkflows]
-    KSERVE[KServe: roberta-va]
+    ARGO["Argo Workflows<br/>CronWorkflows"]
+    KSERVE["KServe: roberta-va"]
     PVC[(ml-models PVC · vm5)]
   end
 
@@ -65,7 +65,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  B[브라우저] -->|"A. anon 직접 (RLS)"| D[(data /rest/v1)]
+  B[브라우저] -->|"A. anon 직접 (RLS)"| D[("data /rest/v1")]
   B -->|"B. /api/movies (캐시)"| FR[Next route] --> D
   B -->|"C. /api/manager/* (세션)"| FR2[Next route] -->|BFF| BE[FastAPI] --> D
   CU[외부 고객] -->|"X-API-Key"| SC["/api/movies/:id/scores"] --> A[(ai scene_scores)]
@@ -80,7 +80,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  SRT[자막] --> PARSE[parse] --> SCORE[score\n(KServe)] --> VEC[vectors]
+  SRT[자막] --> PARSE[parse] --> SCORE["score<br/>(KServe)"] --> VEC[vectors]
   SCORE --> SS[(scene_scores)]
   VEC --> MV[(movie_vectors)]
   SS --> APISCORE[점수 API·그래프]

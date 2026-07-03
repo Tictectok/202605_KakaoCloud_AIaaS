@@ -5,21 +5,21 @@ API는 **3개 표면**으로 나뉜다.
 ```mermaid
 flowchart LR
   subgraph 외부["외부/공개"]
-    B[브라우저] -->|anon| SUPA[(Supabase data\n/rest/v1)]
+    B[브라우저] -->|anon| SUPA[("Supabase data<br/>/rest/v1")]
     B -->|"GET /api/movies (캐시)"| FEAPI
     CUST[외부 고객 서버] -->|"X-API-Key"| SCORES["GET /api/movies/:id/scores"]
   end
   subgraph FE["Next.js (4K_FE) — route handlers / BFF"]
-    FEAPI[/api/*]
+    FEAPI["/api/*"]
     SCORES
-    MGR[/api/manager/* · 세션 인증]
+    MGR["/api/manager/* · 세션 인증"]
   end
   subgraph BE["FastAPI (4K_BE)"]
-    BEAPI[/api/*]
+    BEAPI["/api/*"]
   end
   MGR -->|BE_INTERNAL_URL| BEAPI
   FEAPI --> SUPA
-  SCORES --> AIDB[(Supabase ai\nscene_scores)]
+  SCORES --> AIDB[("Supabase ai<br/>scene_scores")]
   BEAPI --> SUPA
   BEAPI --> AIDB
 ```
