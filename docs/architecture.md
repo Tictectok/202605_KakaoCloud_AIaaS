@@ -87,7 +87,7 @@ flowchart LR
   MV --> REC[추천 RPC]
 ```
 
-일일 체인(KST): 03:00 자막수집 → 04:00 backfill → 05:00 parse → 06:00 score → 07:00 vector. → [MLOps](mlops.md)
+일일 체인(KST): 03:00 backfill → 04:00 자막수집 → 05:00 parse → 06:00 score → 07:00 vector. → [MLOps](mlops.md)
 
 ## 5. 배포 토폴로지
 

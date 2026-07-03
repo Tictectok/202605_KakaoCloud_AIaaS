@@ -26,11 +26,11 @@ flowchart LR
 
   | 워크플로 | cron(UTC) | KST | 비고 |
   |---|---|---|---|
-  | `parse-hourly` → subtitle-parse | `0 20 * * *` | 05:00 | 자막수집(03:00) 뒤 |
+  | `parse-hourly` → subtitle-parse | `0 20 * * *` | 05:00 | 자막수집(04:00) 뒤 |
   | `score-hourly` → score-scenes | `0 21 * * *` | 06:00 | 파싱 1시간 뒤 |
   | `vector-hourly` → generate-vectors | `0 22 * * *` | 07:00 | 스코어 1시간 뒤 |
 
-  > 일일 배치 체인(KST): 03:00 자막수집 → 04:00 backfill → **05:00 parse → 06:00 score → 07:00 vector**.
+  > 일일 배치 체인(KST): 03:00 backfill → 04:00 자막수집 → **05:00 parse → 06:00 score → 07:00 vector**.
 - ArgoCD 앱 `argo-workflows`로 설치, RBAC `argo-workflow-rbac-ai.yaml`, UI는 `argo-workflows-ingress.yaml`.
 - 매니페스트: `Ansible/manifests/4k-ml/`.
 

@@ -86,9 +86,9 @@ flowchart TB
 
 ## 배치 작업
 
-**일일 배치 체인 (KST):** 03:00 자막수집 → 04:00 backfill → 05:00 parse → 06:00 score → 07:00 vector
+**일일 배치 체인 (KST):** 03:00 backfill → 04:00 자막수집 → 05:00 parse → 06:00 score → 07:00 vector
 
-- **CronJob (BE)** — 자막 수집(KST 03:00 = UTC 18:00), 인기작 backfill(KST 04:00 = UTC 19:00).
+- **CronJob (BE)** — 인기작 backfill(KST 03:00 = UTC 18:00), 자막 수집(KST 04:00 = UTC 19:00).
 - **CronWorkflow (Argo)** — parse(05:00) / score(06:00) / vector(07:00). → [MLOps 문서](mlops.md).
 
 ## 빠른 운영 명령어
