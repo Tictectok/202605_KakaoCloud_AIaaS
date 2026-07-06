@@ -1,44 +1,25 @@
 # Peakly — KakaoCloud AIaaS Project
 
 영화의 **감정(arousal/valence) 곡선**을 분석해 "클라이맥스 그래프"와 벡터 유사도 기반 추천을 제공하는
-서비스 **Peakly(4K Cinema)** 와 그 전체 인프라를 담은 모노레포. KakaoCloud VM 5대 위의 K3s 클러스터에서
+서비스 **Peakly** 와 그 전체 인프라를 담은 모노레포. KakaoCloud VM 5대 위의 K3s 클러스터에서
 GitOps(ArgoCD)로 운영하며, 자막 수집 → 감정 라벨링 → 벡터화 → 추천까지의 ML 파이프라인을 포함한다.
-
----
-
-## 라이브 서비스
-
-| 서비스                       | URL                        | 인증                          |
-| ---------------------------- | -------------------------- | ----------------------------- |
-| Peakly (FE)                  | https://peakly.art         | 공개 (매니저 페이지만 로그인) |
-| Supabase **data** Studio/API | https://data.peakly.art    | Basic Auth / anon·service 키  |
-| Supabase **ai** API          | https://ai.peakly.art      | service 키(서버 전용)         |
-| Grafana                      | https://grafana.peakly.art | Grafana 인증                  |
-| ArgoCD                       | https://argocd.peakly.art  | ArgoCD 인증                   |
-| ArgoWorkflow                 | https://workflows.peakly.art | ArgoWorkflow 인증           |
-| 코드베이스 지식그래프 정적 대시보드   | https://understand.peakly.art | 공개                       |
-
----
-
-## 핵심 기능
-
-- **영화 목록 / 무한 스크롤** — 최신순·오래된순 토글, 필터·검색.
-- **클라이맥스 그래프** — 영화별 장면 감정 점수(arousal) 타임라인 시각화.
-- **벡터 추천** — pgvector 코사인 유사도(`find_preferred_movies` RPC)로 취향 기반 추천.
-- **점수 API** — 외부 고객용 `/api/movies/{tmdb_id}/scores` (API 키 인증, RLS).
-- **매니저 콘솔** — 영화/자막/모델 버전/방문 통계 관리(`/manager`, 세션 로그인 + agami CAPTCHA 테스트).
 
 ---
 
 ## 결과물 스크린샷
 
-### 서비스 화면 (Peakly / 4K Cinema)
+### 서비스 화면 (Peakly)
 
 <table>
 <tr>
 <td width="33%"><img src="docs/images/%ED%81%B4%EB%9D%BC%EC%9D%B4%EB%A7%A5%EC%8A%A4%20%EA%B7%B8%EB%9E%98%ED%94%84.png" alt="클라이맥스 그래프"><br><sub><b>클라이맥스 그래프</b> — 장면 감정(arousal) 타임라인</sub></td>
 <td width="33%"><img src="docs/images/%EA%B7%B8%EB%9E%98%ED%94%84%20%EB%B9%84%EA%B5%90%20%EC%B6%94%EC%B2%9C.png" alt="그래프 비교 추천"><br><sub><b>그래프 비교 추천</b> — pgvector 코사인 유사도</sub></td>
 <td width="33%"><img src="docs/images/%ED%95%84%ED%84%B0%EB%B0%94.png" alt="필터바"><br><sub><b>필터바</b> — 정렬·필터·검색</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/%EC%98%A8%EB%B3%B4%EB%94%A9.png" alt="온보딩"><br><sub><b>온보딩</b> — 첫 방문 안내</sub></td>
+<td width="33%"><img src="docs/images/%ED%8A%9C%ED%86%A0%EB%A6%AC%EC%96%BC.png" alt="튜토리얼"><br><sub><b>튜토리얼</b> — 그래프 사용법</sub></td>
+<td width="33%"></td>
 </tr>
 </table>
 
@@ -63,16 +44,16 @@ GitOps(ArgoCD)로 운영하며, 자막 수집 → 감정 라벨링 → 벡터화
 </tr>
 </table>
 
-### 데이터베이스 (Supabase 2종)
+### 데이터베이스 (Supabase 2종 — SVC / AI)
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/SVC%20DB.png" alt="서비스 DB"><br><sub><b>data DB</b> — 서비스 테이블</sub></td>
-<td width="50%"><img src="docs/images/SVC%20DB%20%EA%B4%80%EA%B3%84.png" alt="서비스 DB 관계"><br><sub><b>data DB</b> — 테이블 관계(ERD)</sub></td>
+<td width="50%"><img src="docs/images/SVC%20DB.png" alt="SVC DB"><br><sub><b>SVC DB</b> — 서비스 DB(data)</sub></td>
+<td width="50%"><img src="docs/images/SVC%20DB%20%EA%B4%80%EA%B3%84.png" alt="SVC DB 관계"><br><sub><b>SVC DB</b> — 관계도(ERD)</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/AI%20DB.png" alt="AI DB"><br><sub><b>ai DB</b> — 점수/ML 테이블</sub></td>
-<td width="50%"><img src="docs/images/AI%20DB%20%EA%B4%80%EA%B3%84.png" alt="AI DB 관계"><br><sub><b>ai DB</b> — 테이블 관계(ERD)</sub></td>
+<td width="50%"><img src="docs/images/AI%20DB.png" alt="AI DB"><br><sub><b>AI DB</b> — 점수/ML DB(ai)</sub></td>
+<td width="50%"><img src="docs/images/AI%20DB%20%EA%B4%80%EA%B3%84.png" alt="AI DB 관계"><br><sub><b>AI DB</b> — 관계도(ERD)</sub></td>
 </tr>
 </table>
 
@@ -109,11 +90,35 @@ GitOps(ArgoCD)로 운영하며, 자막 수집 → 감정 라벨링 → 벡터화
 
 <table>
 <tr>
-<td width="33%"><img src="docs/images/%EC%BD%94%EB%93%9C%EB%B2%A0%EC%9D%B4%EC%8A%A4%20%EC%A7%80%EC%8B%9D%EA%B7%B8%EB%9E%98%ED%94%84.png" alt="지식그래프"><br><sub><b>지식그래프</b> 대시보드</sub></td>
-<td width="33%"><img src="docs/images/%EC%98%A8%EB%B3%B4%EB%94%A9.png" alt="온보딩"><br><sub><b>온보딩</b> 가이드</sub></td>
-<td width="33%"><img src="docs/images/%ED%8A%9C%ED%86%A0%EB%A6%AC%EC%96%BC.png" alt="튜토리얼"><br><sub><b>튜토리얼</b> 투어</sub></td>
+<td width="50%"><img src="docs/images/%EC%BD%94%EB%93%9C%EB%B2%A0%EC%9D%B4%EC%8A%A4%20%EC%A7%80%EC%8B%9D%EA%B7%B8%EB%9E%98%ED%94%84.png" alt="지식그래프"><br><sub><b>지식그래프</b> 대시보드 — 코드베이스 아키텍처 시각화</sub></td>
 </tr>
 </table>
+
+---
+
+## 라이브 서비스
+
+> 기존 KakaoCloud 기반 `*.peakly.art` URL은 모두 **종료**되었습니다. 아래는 맥미니로 이전한 대체 URL입니다.
+
+| 서비스                            | URL(운영)                               | URL(종료)                    | 인증                          |
+| --------------------------------- | --------------------------------------- | ---------------------------- | ----------------------------- |
+| Peakly (FE)                       | https://peakly.sanggyoon.art            | https://peakly.art           | 공개 (매니저 페이지만 로그인) |
+| Supabase **SVC**(data) Studio/API | https://peakly-data.sanggyoon.com       | https://data.peakly.art      | Basic Auth / anon·service 키  |
+| 코드베이스 지식그래프 대시보드    | https://peakly-understand.sanggyoon.com | https://understand.peakly.art | 공개                         |
+| Supabase **AI**(ai) API           | — (내부 전용)                           | https://ai.peakly.art        | service 키(서버 전용)         |
+| Grafana                           | — (내부 전용)                           | https://grafana.peakly.art   | Grafana 인증                  |
+| ArgoCD                            | — (내부 전용)                           | https://argocd.peakly.art    | ArgoCD 인증                   |
+| ArgoWorkflow                      | — (내부 전용)                           | https://workflows.peakly.art | ArgoWorkflow 인증             |
+
+---
+
+## 핵심 기능
+
+- **영화 목록 / 무한 스크롤** — 최신순·오래된순 토글, 필터·검색.
+- **클라이맥스 그래프** — 영화별 장면 감정 점수(arousal) 타임라인 시각화.
+- **벡터 추천** — pgvector 코사인 유사도(`find_preferred_movies` RPC)로 취향 기반 추천.
+- **점수 API** — 외부 고객용 `/api/movies/{tmdb_id}/scores` (API 키 인증, RLS).
+- **매니저 콘솔** — 영화/자막/모델 버전/방문 통계 관리(`/manager`, 세션 로그인 + agami CAPTCHA 테스트).
 
 ---
 
