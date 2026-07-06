@@ -30,6 +30,93 @@ GitOps(ArgoCD)로 운영하며, 자막 수집 → 감정 라벨링 → 벡터화
 
 ---
 
+## 결과물 스크린샷
+
+### 서비스 화면 (Peakly / 4K Cinema)
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/%ED%81%B4%EB%9D%BC%EC%9D%B4%EB%A7%A5%EC%8A%A4%20%EA%B7%B8%EB%9E%98%ED%94%84.png" alt="클라이맥스 그래프"><br><sub><b>클라이맥스 그래프</b> — 장면 감정(arousal) 타임라인</sub></td>
+<td width="33%"><img src="docs/images/%EA%B7%B8%EB%9E%98%ED%94%84%20%EB%B9%84%EA%B5%90%20%EC%B6%94%EC%B2%9C.png" alt="그래프 비교 추천"><br><sub><b>그래프 비교 추천</b> — pgvector 코사인 유사도</sub></td>
+<td width="33%"><img src="docs/images/%ED%95%84%ED%84%B0%EB%B0%94.png" alt="필터바"><br><sub><b>필터바</b> — 정렬·필터·검색</sub></td>
+</tr>
+</table>
+
+### 매니저 콘솔 (`/manager`)
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/%EB%A7%A4%EB%8B%88%EC%A0%80%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%A1%9C%EA%B7%B8%EC%9D%B8.png" alt="매니저 로그인"><br><sub><b>매니저 로그인</b> — 세션 인증</sub></td>
+<td width="50%"><img src="docs/images/%EB%A1%9C%EA%B7%B8%EC%9D%B8%20%EC%BA%A1%EC%B1%A0.png" alt="로그인 캡챠"><br><sub><b>로그인 CAPTCHA</b> — agami 위젯</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/%EB%A7%A4%EB%8B%88%EC%A0%80%20%EC%BD%98%EC%86%941.png" alt="매니저 콘솔"><br><sub><b>매니저 콘솔</b> (1)</sub></td>
+<td width="50%"><img src="docs/images/%EB%A7%A4%EB%8B%88%EC%A0%80%20%EC%BD%98%EC%86%942.png" alt="매니저 콘솔"><br><sub><b>매니저 콘솔</b> (2)</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C.png" alt="대시보드"><br><sub><b>대시보드</b> — 방문 통계</sub></td>
+<td width="50%"><img src="docs/images/%EB%A7%A4%EB%8B%88%EC%A0%80%20API%20%EA%B4%80%EB%A6%AC.png" alt="API 관리"><br><sub><b>API 키 관리</b></sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/%EC%98%81%ED%99%94%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%ED%98%84%ED%99%A9.png" alt="영화 데이터 현황"><br><sub><b>영화 데이터 현황</b></sub></td>
+<td width="50%"><img src="docs/images/%EC%98%81%ED%99%94%20%EA%B0%9C%EB%B3%84%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EA%B4%80%EB%A6%AC.png" alt="영화 개별 데이터 관리"><br><sub><b>영화 개별 데이터 관리</b></sub></td>
+</tr>
+</table>
+
+### 데이터베이스 (Supabase 2종)
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/SVC%20DB.png" alt="서비스 DB"><br><sub><b>data DB</b> — 서비스 테이블</sub></td>
+<td width="50%"><img src="docs/images/SVC%20DB%20%EA%B4%80%EA%B3%84.png" alt="서비스 DB 관계"><br><sub><b>data DB</b> — 테이블 관계(ERD)</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/AI%20DB.png" alt="AI DB"><br><sub><b>ai DB</b> — 점수/ML 테이블</sub></td>
+<td width="50%"><img src="docs/images/AI%20DB%20%EA%B4%80%EA%B3%84.png" alt="AI DB 관계"><br><sub><b>ai DB</b> — 테이블 관계(ERD)</sub></td>
+</tr>
+</table>
+
+### 모니터링 (Grafana)
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/%EA%B7%B8%EB%9D%BC%ED%8C%8C%EB%82%981.png" alt="Grafana"><br><sub><b>Grafana</b> (1)</sub></td>
+<td width="50%"><img src="docs/images/%EA%B7%B8%EB%9D%BC%ED%8C%8C%EB%82%982.png" alt="Grafana"><br><sub><b>Grafana</b> (2)</sub></td>
+</tr>
+</table>
+
+### GitOps (ArgoCD)
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/ArgoCD1.png" alt="ArgoCD"><br><sub><b>ArgoCD</b> (1)</sub></td>
+<td width="33%"><img src="docs/images/ArgoCD2.png" alt="ArgoCD"><br><sub><b>ArgoCD</b> (2)</sub></td>
+<td width="33%"><img src="docs/images/ArgoCD3.png" alt="ArgoCD"><br><sub><b>ArgoCD</b> (3)</sub></td>
+</tr>
+</table>
+
+### ML 파이프라인 (Argo Workflows)
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/ArgoWorkflow1.png" alt="Argo Workflow"><br><sub><b>Argo Workflows</b> (1)</sub></td>
+<td width="33%"><img src="docs/images/ArgoWorkflow2.png" alt="Argo Workflow"><br><sub><b>Argo Workflows</b> (2)</sub></td>
+<td width="33%"><img src="docs/images/ArgoWorkflow3.png" alt="Argo Workflow"><br><sub><b>Argo Workflows</b> (3)</sub></td>
+</tr>
+</table>
+
+### 코드베이스 지식그래프 (Understand)
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/%EC%BD%94%EB%93%9C%EB%B2%A0%EC%9D%B4%EC%8A%A4%20%EC%A7%80%EC%8B%9D%EA%B7%B8%EB%9E%98%ED%94%84.png" alt="지식그래프"><br><sub><b>지식그래프</b> 대시보드</sub></td>
+<td width="33%"><img src="docs/images/%EC%98%A8%EB%B3%B4%EB%94%A9.png" alt="온보딩"><br><sub><b>온보딩</b> 가이드</sub></td>
+<td width="33%"><img src="docs/images/%ED%8A%9C%ED%86%A0%EB%A6%AC%EC%96%BC.png" alt="튜토리얼"><br><sub><b>튜토리얼</b> 투어</sub></td>
+</tr>
+</table>
+
+---
+
 ## 아키텍처 & 데이터 흐름
 
 ```
